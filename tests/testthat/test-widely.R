@@ -69,3 +69,21 @@ test_that("widely's arguments are evaluated when widely itself is called", {
 
   expect_equal(ret1, ret2)
 })
+
+test_that("widely forwards ... arguments within groups", {
+  skip_if_not_installed("gapminder")
+  library(gapminder)
+
+  ret_man <- gapminder |>
+    dplyr::group_by(continent) |>
+    widely(dist)(country, year, lifeExp, method = "manhattan")
+
+  asia_man <- gapminder |>
+    dplyr::filter(continent == "Asia") |>
+    widely(dist)(country, year, lifeExp, method = "manhattan")
+
+  expect_equal(
+    ret_man |> dplyr::filter(continent == "Asia") |> dplyr::ungroup() |> dplyr::select(-continent),
+    asia_man
+  )
+})
