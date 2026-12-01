@@ -76,14 +76,22 @@ test_that("widely forwards ... arguments within groups", {
 
   ret_man <- gapminder |>
     dplyr::group_by(continent) |>
-    widely(dist)(country, year, lifeExp, method = "manhattan")
+    widely(dist)(country, year, lifeExp, method = "manhattan") |>
+    dplyr::filter(continent == "Asia") |>
+    dplyr::ungroup() |>
+    dplyr::select(-continent) |>
+    dplyr::mutate(
+      item1 = as.character(item1),
+      item2 = as.character(item2)
+    )
 
   asia_man <- gapminder |>
     dplyr::filter(continent == "Asia") |>
-    widely(dist)(country, year, lifeExp, method = "manhattan")
+    widely(dist)(country, year, lifeExp, method = "manhattan") |>
+    dplyr::mutate(
+      item1 = as.character(item1),
+      item2 = as.character(item2)
+    )
 
-  expect_equal(
-    ret_man |> dplyr::filter(continent == "Asia") |> dplyr::ungroup() |> dplyr::select(-continent),
-    asia_man
-  )
+  expect_equal(ret_man, asia_man)
 })

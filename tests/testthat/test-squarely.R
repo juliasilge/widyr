@@ -33,15 +33,15 @@ test_that("squarely forwards ... arguments within groups", {
   library(gapminder)
 
   ret_man <- gapminder |>
-    group_by(continent) |>
-    squarely(dist)(country, year, lifeExp, method = "manhattan")
+    dplyr::group_by(continent) |>
+    squarely(dist)(country, year, lifeExp, method = "manhattan") |>
+    dplyr::filter(continent == "Asia") |>
+    dplyr::ungroup() |>
+    dplyr::select(-continent)
 
   asia_man <- gapminder |>
-    filter(continent == "Asia") |>
+    dplyr::filter(continent == "Asia") |>
     squarely(dist)(country, year, lifeExp, method = "manhattan")
 
-  expect_equal(
-    ret_man |> filter(continent == "Asia") |> ungroup() |> select(-continent),
-    asia_man
-  )
+  expect_equal(ret_man, asia_man)
 })

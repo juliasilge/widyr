@@ -86,6 +86,7 @@ widely_ <- function(.f,
         mutate(data = purrr::map(data, f_group)) |>
         tidyr::unnest(data) |>
         dplyr::group_by_at(dplyr::group_vars(tbl))
+
       return(ret)
     }
 
