@@ -80,9 +80,10 @@ widely_ <- function(.f,
     if (inherits(tbl, "grouped_df")) {
       # perform within each group
       # (group_by_at isn't necessary since 1.0.0, but is in earlier versions)
+      f_group <- function(d) f(d, row, column, value, ...)
       ret <- tbl |>
         tidyr::nest() |>
-        mutate(data = purrr::map(data, f, row, column, value)) |>
+        mutate(data = purrr::map(data, f_group)) |>
         tidyr::unnest(data) |>
         dplyr::group_by_at(dplyr::group_vars(tbl))
 

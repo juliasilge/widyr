@@ -27,3 +27,21 @@ test_that("Can perform 'squarely' within groups", {
                  unique(gapminder$continent))
   }
 })
+
+test_that("squarely forwards ... arguments within groups", {
+  skip_if_not_installed("gapminder")
+  library(gapminder)
+
+  ret_man <- gapminder |>
+    dplyr::group_by(continent) |>
+    squarely(dist)(country, year, lifeExp, method = "manhattan") |>
+    dplyr::filter(continent == "Asia") |>
+    dplyr::ungroup() |>
+    dplyr::select(-continent)
+
+  asia_man <- gapminder |>
+    dplyr::filter(continent == "Asia") |>
+    squarely(dist)(country, year, lifeExp, method = "manhattan")
+
+  expect_equal(ret_man, asia_man)
+})

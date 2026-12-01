@@ -54,9 +54,10 @@ squarely_ <- function(.f, diag = FALSE,
   f <- function(tbl, item, feature, value, ...) {
     if (inherits(tbl, "grouped_df")) {
       # perform within each group, then restore groups
+      f_group <- function(d) f(d, item, feature, value, ...)
       ret <- tbl |>
         tidyr::nest() |>
-        mutate(data = purrr::map(data, f, item, feature, value)) |>
+        mutate(data = purrr::map(data, f_group)) |>
         filter(purrr::map_lgl(data, ~ nrow(.) > 0)) |>
         tidyr::unnest(data) |>
         dplyr::group_by_at(dplyr::group_vars(tbl))
