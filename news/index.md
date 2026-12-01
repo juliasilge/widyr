@@ -9,6 +9,12 @@
 - Explain how to handle zero-similarity pairs in
   [`pairwise_similarity()`](https://juliasilge.github.io/widyr/reference/pairwise_similarity.md)
   ([\#47](https://github.com/juliasilge/widyr/issues/47))
+- [`widely()`](https://juliasilge.github.io/widyr/reference/widely.md)
+  and
+  [`squarely()`](https://juliasilge.github.io/widyr/reference/squarely.md)
+  now pass `...` to the wrapped function for grouped data frames (thanks
+  to [@JonathanLStoff](https://github.com/JonathanLStoff),
+  [\#49](https://github.com/juliasilge/widyr/issues/49))
 
 ## widyr 0.1.5
 

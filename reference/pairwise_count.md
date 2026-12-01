@@ -43,6 +43,7 @@ pairwise_count_(tbl, item, feature, wt = NULL, ...)
 ## Examples
 
 ``` r
+
 library(dplyr)
 dat <- tibble(group = rep(1:5, each = 2),
               letter = c("a", "b",

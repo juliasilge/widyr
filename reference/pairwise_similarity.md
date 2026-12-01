@@ -49,6 +49,7 @@ on your result: `complete(item1, item2, fill = list(similarity = 0))`.
 ## Examples
 
 ``` r
+
 library(janeaustenr)
 library(dplyr)
 library(tidytext)

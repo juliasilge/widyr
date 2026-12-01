@@ -42,6 +42,7 @@ widely_hclust(tbl, item1, item2, distance, k = NULL, h = NULL)
 ## Examples
 
 ``` r
+
 library(gapminder)
 library(dplyr)
 

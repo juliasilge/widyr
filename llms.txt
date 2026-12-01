@@ -15,12 +15,14 @@ You can install the released version of widyr from
 [CRAN](https://CRAN.R-project.org) with:
 
 ``` r
+
 install.packages("widyr")
 ```
 
 And the development version from [GitHub](https://github.com/) with:
 
 ``` r
+
 # install.packages("devtools")
 devtools::install_github("juliasilge/widyr")
 ```
@@ -57,6 +59,7 @@ Consider the gapminder dataset in the [gapminder
 package](https://CRAN.R-project.org/package=gapminder).
 
 ``` r
+
 library(dplyr)
 library(gapminder)
 
@@ -89,6 +92,7 @@ The widyr package offers `pairwise_` functions that operate on pairs of
 items within data. An example is `pairwise_dist`:
 
 ``` r
+
 library(widyr)
 
 gapminder |>
@@ -117,6 +121,7 @@ We could find the closest pairs of countries overall with
 [`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html):
 
 ``` r
+
 gapminder |>
   pairwise_dist(country, year, lifeExp) |>
   arrange(distance)
@@ -141,6 +146,7 @@ Belgium/Germany). To avoid those (the upper triangle of the distance
 matrix), use `upper = FALSE`:
 
 ``` r
+
 gapminder |>
   pairwise_dist(country, year, lifeExp, upper = FALSE) |>
   arrange(distance)
@@ -164,6 +170,7 @@ In some analyses, we may be interested in correlation rather than
 distance of pairs. For this we would use `pairwise_cor`:
 
 ``` r
+
 gapminder |>
   pairwise_cor(country, year, lifeExp, upper = FALSE)
 #> # A tibble: 10,011 × 3

@@ -61,6 +61,7 @@ Returns a function that takes at least four arguments:
 ## Examples
 
 ``` r
+
 library(dplyr)
 library(gapminder)
 

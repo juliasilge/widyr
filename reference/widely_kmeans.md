@@ -48,6 +48,7 @@ widely_kmeans(tbl, item, feature, value, k, fill = 0, ...)
 ## Examples
 
 ``` r
+
 library(gapminder)
 library(dplyr)
 

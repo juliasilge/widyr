@@ -46,6 +46,7 @@ pairwise_dist_(tbl, item, feature, value, method = "euclidean", ...)
 ## Examples
 
 ``` r
+
 library(gapminder)
 library(dplyr)
 

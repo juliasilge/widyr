@@ -6,6 +6,7 @@ the data on United Nations General Assembly voting from the `unvotes`
 package:
 
 ``` r
+
 library(dplyr)
 library(unvotes)
 
@@ -36,6 +37,7 @@ Notice that the `vote` column is a factor, with levels (in order) “yes”,
 “abstain”, and “no”:
 
 ``` r
+
 levels(un_votes$vote)
 ```
 
@@ -45,6 +47,7 @@ We may then be interested in obtaining a measure of country-to-country
 agreement for each vote, using the `pairwise_cor` function.
 
 ``` r
+
 library(widyr)
 
 cors <- un_votes |>
@@ -73,6 +76,7 @@ We could, for example, find the countries that the US is most and least
 in agreement with:
 
 ``` r
+
 US_cors <- cors |>
   filter(item1 == "United States")
 
@@ -96,6 +100,7 @@ US_cors
     ## # ℹ 189 more rows
 
 ``` r
+
 # Least in agreement
 US_cors |>
   arrange(correlation)
@@ -119,6 +124,7 @@ US_cors |>
 This can be particularly useful when visualized on a map.
 
 ``` r
+
 if (require("maps", quietly = TRUE) &&
     require("fuzzyjoin", quietly = TRUE) &&
     require("countrycode", quietly = TRUE) &&
@@ -151,6 +157,7 @@ package](https://github.com/thomasp85/ggraph). We can filter for pairs
 of countries with correlations above a particular threshold.
 
 ``` r
+
 if (require("ggraph", quietly = TRUE) &&
     require("igraph", quietly = TRUE) &&
     require("countrycode", quietly = TRUE)) {

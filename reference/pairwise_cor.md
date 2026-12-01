@@ -63,6 +63,7 @@ pairwise_cor_(
 ## Examples
 
 ``` r
+
 library(dplyr)
 #> 
 #> Attaching package: ‘dplyr’

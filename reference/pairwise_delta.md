@@ -47,6 +47,7 @@ pairwise_delta_(tbl, item, feature, value, method = "burrows", ...)
 ## Examples
 
 ``` r
+
 library(janeaustenr)
 library(dplyr)
 library(tidytext)

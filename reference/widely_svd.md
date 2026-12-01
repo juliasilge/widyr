@@ -53,6 +53,7 @@ component value.
 ## Examples
 
 ``` r
+
 library(dplyr)
 library(gapminder)
 

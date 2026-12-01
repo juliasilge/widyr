@@ -42,6 +42,7 @@ A tbl_df with three columns, `item1`, `item2`, and `pmi`.
 ## Examples
 
 ``` r
+
 library(dplyr)
 
 dat <- tibble(group = rep(1:5, each = 2),

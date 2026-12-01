@@ -1,10 +1,10 @@
-pandoc: 3.1.11
-pkgdown: 2.2.0
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   intro: intro.html
   united_nations: united_nations.html
-last_built: 2026-03-09T17:05Z
+last_built: 2026-12-01T21:03Z
 urls:
   reference: https://juliasilge.github.io/widyr/reference
   article: https://juliasilge.github.io/widyr/articles
