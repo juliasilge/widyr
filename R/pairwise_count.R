@@ -34,9 +34,9 @@
 #' @export
 pairwise_count <- function(tbl, item, feature, wt = NULL, ...) {
   pairwise_count_(tbl,
-                  col_name(substitute(item)),
-                  col_name(substitute(feature)),
-                  wt = col_name(substitute(wt)),
+                  col_name(rlang::enquo(item)),
+                  col_name(rlang::enquo(feature)),
+                  wt = col_name(rlang::enquo(wt)),
                   ...)
 }
 

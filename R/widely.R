@@ -62,9 +62,9 @@ widely <- function(.f,
                           maximum_size = maximum_size)
 
     inner_func(tbl,
-               col_name(substitute(row)),
-               col_name(substitute(column)),
-               col_name(substitute(value)),
+               col_name(rlang::enquo(row)),
+               col_name(rlang::enquo(column)),
+               col_name(rlang::enquo(value)),
                ...)
   }
 }

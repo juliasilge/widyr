@@ -37,16 +37,17 @@
 pairwise_cor <- function(tbl, item, feature, value,
                      method = c("pearson", "kendall", "spearman"),
                      use = "everything", ...) {
-  if (missing(value)) {
+  value_quo <- rlang::enquo(value)
+  if (rlang::quo_is_missing(value_quo)) {
     tbl$..value <- 1
     val <- "..value"
   } else {
-    val <- col_name(substitute(value))
+    val <- col_name(value_quo)
   }
 
   pairwise_cor_(tbl,
-            col_name(substitute(item)),
-            col_name(substitute(feature)),
+            col_name(rlang::enquo(item)),
+            col_name(rlang::enquo(feature)),
             val,
             method = method, use = use, ...)
 }

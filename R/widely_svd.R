@@ -44,9 +44,9 @@
 #' @export
 widely_svd <- function(tbl, item, feature, value, nv = NULL, weight_d = FALSE, ...) {
   widely_svd_(tbl,
-              col_name(substitute(item)),
-              col_name(substitute(feature)),
-              col_name(substitute(value)),
+              col_name(rlang::enquo(item)),
+              col_name(rlang::enquo(feature)),
+              col_name(rlang::enquo(value)),
               nv = nv,
               weight_d = weight_d,
               ...)

@@ -109,3 +109,22 @@ test_that("Can count within groups", {
   expect_equal(nrow(grouped_result), 2)
   expect_equal(colnames(grouped_result), c("cyl", "item1", "item2", "n"))
 })
+
+test_that("pairwise_count supports tidy eval embracing", {
+  d <- tibble(
+    col1 = c("a", "a", "a", "b", "b", "b"),
+    col2 = c("x", "y", "z", "x", "x", "z"),
+    weight = c(1, 1, 1, 5, 5, 5)
+  )
+
+  wrap_count <- function(data, var1, var2, wt = NULL) {
+    data |>
+      pairwise_count({{ var1 }}, {{ var2 }}, wt = {{ wt }})
+  }
+
+  expect_equal(wrap_count(d, col2, col1), pairwise_count(d, col2, col1))
+  expect_equal(
+    wrap_count(d, col2, col1, wt = weight),
+    pairwise_count(d, col2, col1, wt = weight)
+  )
+})

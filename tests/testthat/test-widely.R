@@ -95,3 +95,63 @@ test_that("widely forwards ... arguments within groups", {
 
   expect_equal(ret_man, asia_man)
 })
+
+test_that("widely and pairwise/widely helpers support tidy eval embracing", {
+  d <- tibble::tibble(
+    col = rep(c("a", "b", "c"), each = 3),
+    row = rep(c("d", "e", "f"), 3),
+    value = c(1, 2, 3, 6, 5, 4, 7, 9, 8)
+  )
+
+  wrap_widely <- function(data, var1, var2, var3) {
+    data |>
+      widely(dist)({{ var1 }}, {{ var2 }}, {{ var3 }})
+  }
+  wrap_dist <- function(data, var1, var2, var3) {
+    data |>
+      pairwise_dist({{ var1 }}, {{ var2 }}, {{ var3 }})
+  }
+  wrap_delta <- function(data, var1, var2, var3) {
+    data |>
+      pairwise_delta({{ var1 }}, {{ var2 }}, {{ var3 }})
+  }
+  wrap_pmi <- function(data, var1, var2) {
+    data |>
+      pairwise_pmi({{ var1 }}, {{ var2 }})
+  }
+  wrap_sim <- function(data, var1, var2, var3) {
+    data |>
+      pairwise_similarity({{ var1 }}, {{ var2 }}, {{ var3 }})
+  }
+  wrap_svd <- function(data, var1, var2, var3) {
+    data |>
+      widely_svd({{ var1 }}, {{ var2 }}, {{ var3 }})
+  }
+  wrap_hclust <- function(data, var1, var2, var3) {
+    data |>
+      widely_hclust({{ var1 }}, {{ var2 }}, {{ var3 }}, k = 2)
+  }
+  wrap_kmeans <- function(data, var1, var2, var3) {
+    data |>
+      widely_kmeans({{ var1 }}, {{ var2 }}, {{ var3 }}, k = 2)
+  }
+
+  expect_equal(wrap_widely(d, col, row, value), widely(dist)(d, col, row, value))
+  expect_equal(wrap_dist(d, col, row, value), pairwise_dist(d, col, row, value))
+  expect_equal(wrap_delta(d, col, row, value), pairwise_delta(d, col, row, value))
+  expect_equal(wrap_pmi(d, col, row), pairwise_pmi(d, col, row))
+  expect_equal(wrap_sim(d, col, row, value), pairwise_similarity(d, col, row, value))
+  expect_equal(wrap_svd(d, col, row, value), widely_svd(d, col, row, value))
+
+  dists <- pairwise_dist(d, col, row, value)
+  expect_equal(
+    wrap_hclust(dists, item1, item2, distance),
+    widely_hclust(dists, item1, item2, distance, k = 2)
+  )
+
+  set.seed(1)
+  km_wrapped <- wrap_kmeans(d, col, row, value)
+  set.seed(1)
+  km_direct <- widely_kmeans(d, col, row, value, k = 2)
+  expect_equal(km_wrapped, km_direct)
+})

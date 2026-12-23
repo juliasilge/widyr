@@ -35,9 +35,9 @@
 #'
 #' @export
 widely_kmeans <- function(tbl, item, feature, value, k, fill = 0, ...) {
-  item_str <- as.character(substitute(item))
-  feature_str <- as.character(substitute(feature))
-  value_str <- as.character(substitute(value))
+  item_str <- col_name(rlang::enquo(item))
+  feature_str <- col_name(rlang::enquo(feature))
+  value_str <- col_name(rlang::enquo(value))
 
   form <- stats::as.formula(paste(item_str, "~", feature_str))
 

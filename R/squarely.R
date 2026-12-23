@@ -36,9 +36,9 @@ squarely <- function(.f, diag = FALSE, upper = TRUE, ...) {
   inner_func <- squarely_(.f, diag = diag, upper = upper, ...)
   function(tbl, item, feature, value, ...) {
     inner_func(tbl,
-               col_name(substitute(item)),
-               col_name(substitute(feature)),
-               col_name(substitute(value)),
+               col_name(rlang::enquo(item)),
+               col_name(rlang::enquo(feature)),
+               col_name(rlang::enquo(value)),
                ...)
   }
 }
