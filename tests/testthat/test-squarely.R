@@ -45,3 +45,21 @@ test_that("squarely forwards ... arguments within groups", {
 
   expect_equal(ret_man, asia_man)
 })
+
+test_that("squarely supports tidy eval embracing", {
+  d <- tibble(
+    col = rep(c("a", "b", "c"), each = 3),
+    row = rep(c("d", "e", "f"), 3),
+    value = c(1, 2, 3, 6, 5, 4, 7, 9, 8)
+  )
+
+  wrap_squarely <- function(data, var1, var2, var3) {
+    data |>
+      squarely(dist)({{ var1 }}, {{ var2 }}, {{ var3 }})
+  }
+
+  expect_equal(
+    wrap_squarely(d, col, row, value),
+    squarely(dist)(d, col, row, value)
+  )
+})

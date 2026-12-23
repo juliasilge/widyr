@@ -47,3 +47,41 @@ test_that("pairwise_cor retains factor levels", {
   expect_equal(levels(ret$item1), c("b", "c", "a"))
   expect_equal(levels(ret$item2), c("b", "c", "a"))
 })
+
+test_that("pairwise_cor supports tidy eval embracing and injection", {
+  wrap_cor <- function(data, var1, var2, var3) {
+    data |>
+      pairwise_cor({{ var1 }}, {{ var2 }}, {{ var3 }})
+  }
+
+  expect_equal(
+    wrap_cor(d, col, row, value),
+    pairwise_cor(d, col, row, value)
+  )
+  expect_equal(
+    wrap_cor(d, "col", "row", "value"),
+    pairwise_cor(d, col, row, value)
+  )
+
+  binary <- data.frame(
+    x = c("a", "a", "a", "b", "b", "b", "c", "c", "c"),
+    y = c(1, 2, 3, 1, 2, 3, 1, 3, 4)
+  )
+  expect_equal(
+    wrap_cor(binary, x, y),
+    pairwise_cor(binary, x, y)
+  )
+
+  col_sym <- rlang::sym("col")
+  col_str <- "col"
+  expect_equal(
+    pairwise_cor(d, !!col_sym, row, value),
+    pairwise_cor(d, col, row, value)
+  )
+  expect_equal(
+    pairwise_cor(d, !!col_str, row, value),
+    pairwise_cor(d, col, row, value)
+  )
+
+  expect_error(wrap_cor(d, 1 + 1, row, value), "Invalid column specification")
+})

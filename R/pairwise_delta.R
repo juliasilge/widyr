@@ -52,9 +52,9 @@
 pairwise_delta <- function(tbl, item, feature, value,
                            method = "burrows", ...) {
   pairwise_delta_(tbl,
-                  col_name(substitute(item)),
-                  col_name(substitute(feature)),
-                  col_name(substitute(value)),
+                  col_name(rlang::enquo(item)),
+                  col_name(rlang::enquo(feature)),
+                  col_name(rlang::enquo(value)),
                   method = method, ...)
 }
 

@@ -36,8 +36,8 @@
 #' @export
 pairwise_pmi <- function(tbl, item, feature, sort = FALSE, ...) {
   pairwise_pmi_(tbl,
-                col_name(substitute(item)),
-                col_name(substitute(feature)),
+                col_name(rlang::enquo(item)),
+                col_name(rlang::enquo(feature)),
                 sort = sort, ...)
 }
 

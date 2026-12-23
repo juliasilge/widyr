@@ -34,9 +34,9 @@
 #'
 #' @export
 widely_hclust <- function(tbl, item1, item2, distance, k = NULL, h = NULL) {
-  col1_str <- as.character(substitute(item1))
-  col2_str <- as.character(substitute(item2))
-  dist_str <- as.character(substitute(distance))
+  col1_str <- col_name(rlang::enquo(item1))
+  col2_str <- col_name(rlang::enquo(item2))
+  dist_str <- col_name(rlang::enquo(distance))
 
   unique_items <- unique(c(as.character(tbl[[col1_str]]), as.character(tbl[[col2_str]])))
 
