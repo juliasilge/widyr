@@ -3,6 +3,7 @@
 * Now force evaluation for `widely()` function factory (thanks to @lhdjung, #44)
 * Explain how to handle zero-similarity pairs in `pairwise_similarity()` (#47)
 * `widely()` and `squarely()` now pass `...` to the wrapped function for grouped data frames (thanks to @JonathanLStoff, #49)
+* `widely_hclust()` no longer drops an item and misplaces others when each pair is listed only once, as with `upper = FALSE`
 
 # widyr 0.1.5
 
