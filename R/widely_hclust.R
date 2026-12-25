@@ -40,15 +40,18 @@ widely_hclust <- function(tbl, item1, item2, distance, k = NULL, h = NULL) {
 
   unique_items <- unique(c(as.character(tbl[[col1_str]]), as.character(tbl[[col2_str]])))
 
-  form <- stats::as.formula(paste(col1_str, "~", col2_str))
+  i <- match(tbl[[col1_str]], unique_items)
+  j <- match(tbl[[col2_str]], unique_items)
+  ids <- seq_along(unique_items)
 
-  max_distance <- max(tbl[[dist_str]])
+  # Pairs that are not in the table get the largest distance. Fill in both
+  # orders, since a pair may be listed only once (as with upper = FALSE)
+  m <- matrix(max(tbl[[dist_str]]), length(ids), length(ids),
+              dimnames = list(ids, ids))
+  m[cbind(j, i)] <- tbl[[dist_str]]
+  m[cbind(i, j)] <- tbl[[dist_str]]
 
-  tibble(item1 = match(tbl[[col1_str]], unique_items),
-         item2 = match(tbl[[col2_str]], unique_items),
-         distance = tbl[[dist_str]]) |>
-    reshape2::acast(item1 ~ item2, value.var = "distance", fill = max_distance) |>
-    stats::as.dist() |>
+  stats::as.dist(m) |>
     stats::hclust() |>
     stats::cutree(k = k, h = h) |>
     tibble::enframe("item", "cluster") |>
